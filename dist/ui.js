@@ -81,15 +81,26 @@ export function board(fen, flip, last, opts = {}) {
     const attr = opts.active
       ? `type="button" data-do="sq:${s}" aria-label="${s} ${p ? sideName(p.color) + ' ' + names[p.type] : 'empty'}"`
       : ''
-    out += `<${tag} ${attr} data-square="${s}" class="tile ${light ? 'lt' : 'dk'} ${last?.from === s || last?.to === s ? 'last' : ''} ${opts.sel === s ? 'selected' : ''} ${opts.legal?.includes(s) ? (p ? 'take' : 'legal') : ''} ${p?.type === 'k' && p.color === c.turn() && c.inCheck() ? 'check' : ''}">${i % 8 === 0 ? '<small>' + rank + '</small>' : ''}${i >= 56 ? '<small class="file">' + file + '</small>' : ''}${p ? pic(p.color + p.type) : ''}${last?.to === s ? gradeIcon(opts.type, 'badge') : ''}</${tag}>`
+    out += `<${tag} ${attr} data-square="${s}" class="tile ${light ? 'lt' : 'dk'} ${last?.from === s || last?.to === s ? 'last' : ''} ${opts.sel === s ? 'selected' : ''} ${opts.legal?.includes(s) ? (p ? 'take' : 'legal') : ''} ${(opts.highlights || []).includes(s) ? 'hl' : ''} ${p?.type === 'k' && p.color === c.turn() && c.inCheck() ? 'check' : ''}">${i % 8 === 0 ? '<small>' + rank + '</small>' : ''}${i >= 56 ? '<small class="file">' + file + '</small>' : ''}${p ? pic(p.color + p.type) : ''}${last?.to === s ? gradeIcon(opts.type, 'badge') : ''}</${tag}>`
   }
-  if (opts.arrow) {
+  const arrowList = [
+    ...(opts.arrow ? [{ from: opts.arrow.slice(0, 2), to: opts.arrow.slice(2, 4), color: '#335ce6' }] : []),
+    ...(opts.arrows || []),
+    ...(opts.arrowDraft?.from && opts.arrowDraft?.to ? [opts.arrowDraft] : []),
+  ].filter((a) => a?.from && a?.to)
+  if (arrowList.length) {
     const xy = (n) => [(n % 8) * 100 + 50, Math.floor(n / 8) * 100 + 50]
-    let [x, y] = xy(index(opts.arrow.slice(0, 2))),
-      [a, h] = xy(index(opts.arrow.slice(2, 4))),
-      angle = Math.atan2(h - y, a - x),
-      len = Math.hypot(h - y, a - x)
-    out += `<svg class="arrow" viewBox="0 0 800 800"><g transform="translate(${x} ${y}) rotate(${(angle * 180) / Math.PI})" fill="#335ce6" opacity=".84"><path d="M0 -10 H${len - 53} v-21 L${len - 6} 0 l-47 31 v-21 H0 Z"/></g></svg>`
+    const one = (ar) => {
+      let [x, y] = xy(index(ar.from)),
+        [a, h] = xy(index(ar.to)),
+        angle = Math.atan2(h - y, a - x),
+        len = Math.hypot(h - y, a - x),
+        col = ar.color || '#e8930c'
+      if (ar.from === ar.to)
+        return `<circle cx="${x}" cy="${y}" r="38" fill="none" stroke="${col}" stroke-width="7" opacity=".85"/>`
+      return `<g transform="translate(${x} ${y}) rotate(${(angle * 180) / Math.PI})" fill="${col}" opacity=".8"><path d="M0 -8 H${Math.max(0, len - 52)} v-17 L${len - 9} 0 l-36 24 v-16 H0 Z"/></g>`
+    }
+    out += `<svg class="arrow" viewBox="0 0 800 800">${arrowList.map(one).join('')}</svg>`
   }
   return `<div class="board" aria-label="Chessboard">${out}</div>`
 }

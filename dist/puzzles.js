@@ -2,6 +2,7 @@ import { Chess } from './chess.js'
 import { $, main, b, board, get, set, icon, esc, toast, pic, sideName, error, dlg } from './ui.js'
 import { getPuzzles, markSolved, userEmail, solvedIds } from './cloud.js'
 import { pickPromotion } from './review.js'
+import { playMoveSound, playIllegalSound } from './coach.js'
 const stages = [
   [0, 1000, 500, 5],
   [1000, 1500, 250, 10],
@@ -117,12 +118,14 @@ function attempt(uci) {
   const m = c.move(uci)
   sel = arrow = ''
   if (uci !== line[ply] && !c.isCheckmate()) {
+    playIllegalSound()
     c.undo()
     mode = 'wrong'
     notice = m.san + ' isn’t the solution. Look for a stronger continuation.'
     paint()
     return
   }
+  playMoveSound(m)
   last = m
   san.push(m.san)
   ply++
@@ -145,6 +148,7 @@ function attempt(uci) {
   paint()
   again = setTimeout(() => {
     last = c.move(line[ply++])
+    playMoveSound(last)
     san.push(last.san)
     notice = 'Correct. Find the next move.'
     lock = false

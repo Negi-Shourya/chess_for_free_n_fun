@@ -1632,3 +1632,130 @@ progress::-webkit-progress-value {
     gap: 5px;
   }
 }
+
+/* ===== Chess_for_free_n_fun 2.0 theme: chess.com-style green board, toolbars, coach ===== */
+body {
+  --bg: #e9ede3;
+  --paper: #ffffff;
+  --soft: #f2f4ec;
+  --ink: #262a22;
+  --secondary: #454b3e;
+  --muted: #75806e;
+  --line: #d8dcc9;
+  --blue: #5b8c3e;
+  --tint: #e3efc8;
+  --green: #5b8c3e;
+  --mint: #eef6df;
+  --hover: #eef2e4;
+  --sq1: #eeeed2;
+  --sq2: #769656;
+  background: radial-gradient(1100px 500px at 50% -10%, #f4f6ec, var(--bg));
+}
+body.dark {
+  --bg: #28251f;
+  --paper: #35312a;
+  --soft: #403b32;
+  --ink: #f3efe4;
+  --secondary: #e2dac8;
+  --muted: #b3a98f;
+  --line: #57503f;
+  --blue: #a8d47c;
+  --tint: #43582c;
+  --green: #a8d47c;
+  --mint: #39482a;
+  --hover: #453f33;
+  --warm: #5a4630;
+  background: radial-gradient(1100px 500px at 50% -10%, #38342a, var(--bg));
+}
+body[data-palette='Walnut'] { --sq1: #f0d9b5; --sq2: #b58863; }
+body[data-palette='Slate'] { --sq1: #dee7ee; --sq2: #7d99ae; }
+header {
+  position: sticky; top: 0; z-index: 20;
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  box-shadow: 0 1px 0 var(--line), 0 8px 24px rgba(20, 25, 10, .08);
+}
+.brand { letter-spacing: -.04em; }
+.brand img { filter: drop-shadow(0 2px 4px rgba(60,90,40,.35)); }
+nav a.active:after { background: #81b64c; height: 4px; }
+.primary { background: #81b64c; color: #16200c; box-shadow: 0 2px 0 #5e8a36, 0 6px 14px rgba(80,120,40,.25); }
+.primary:hover { background: #95c65f; }
+.primary:active { transform: translateY(1px); box-shadow: 0 1px 0 #5e8a36; }
+body.dark .primary { color: #16200c; }
+.desk { --bs: min(720px, 54vw, max(520px, calc(100dvh - 272px))); }
+.table { grid-template-rows: 58px auto auto 58px; }
+.board { border-radius: 8px; box-shadow: 0 14px 34px rgba(15, 20, 8, .35), 0 0 0 1px rgba(0,0,0,.18); }
+.tile.last:before { background: rgba(246, 220, 90, .55); }
+.tile.selected:before { background: rgba(255, 205, 60, .65); }
+.tile.hl:after {
+  content: ''; position: absolute; inset: 0; border-radius: 0;
+  box-shadow: inset 0 0 0 4px rgba(232, 147, 12, .9); background: transparent; width: auto;
+}
+.tile.legal:after { background: rgba(20, 40, 15, .28); width: 26%; }
+.tile.take:after { border-color: rgba(200, 40, 30, .55); border-width: 5px; }
+.arrow { z-index: 4; }
+.review { border-radius: 14px; box-shadow: 0 14px 34px rgba(15, 20, 8, .18); }
+.review .tabs button.on { color: var(--green); box-shadow: inset 0 -3px 0 #81b64c; }
+.mv.on { background: var(--tint); color: var(--ink); box-shadow: inset 0 0 0 1px #81b64c88; }
+.graph { border-radius: 10px; }
+.boardtools {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding: 6px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(15, 20, 8, .12);
+}
+.boardtools button { flex: 1 1 auto; justify-content: center; font-size: .88rem; font-weight: 650; padding: 8px 10px; }
+.boardtools button.on { background: #81b64c; color: #16200c; }
+.boardtools button:hover { background: var(--tint); color: var(--ink); }
+.boardtools button.on:hover { background: #95c65f; }
+.exploring {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 10px; padding: 9px 12px; border-radius: 10px;
+  background: var(--mint); border: 1px solid #81b64c66; font-size: .92rem;
+}
+.exploring .flex { gap: 6px; }
+.openingcard {
+  display: flex; gap: 12px; align-items: center; margin: 4px 0 14px; padding: 13px 15px;
+  border-radius: 12px; color: #16200c;
+  background: linear-gradient(120deg, #bfe39a, #81b64c);
+  box-shadow: 0 6px 16px rgba(80,120,40,.25);
+}
+.openingcard strong { display: block; font-size: 1.06rem; line-height: 1.25; }
+.openingcard span { font-size: .88rem; opacity: .85; }
+.openingcard .icon { flex-shrink: 0; }
+.coachcard {
+  display: flex; gap: 12px; align-items: flex-start; padding: 15px 16px; margin-bottom: 14px;
+  background: var(--mint); border: 1px solid #81b64c55; border-radius: 12px;
+}
+.coachcard p { color: var(--secondary); font-size: .97rem; line-height: 1.55; margin: 0; }
+.coachactions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.coachactions button { flex: 1 1 45%; justify-content: center; }
+.coach .hint, .hint { font-size: .86rem; }
+.variations h3 { margin: 16px 0 6px; }
+.booklegend { display: flex; gap: 14px; align-items: center; font-size: .8rem; color: var(--muted); margin: 2px 0 4px; }
+.booklegend span { display: inline-flex; gap: 5px; align-items: center; }
+.booklegend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,.25); }
+.booklegend .bw, .bookrow .bw { background: #f2f2ea; }
+.booklegend .bd, .bookrow .bd { background: #9a9a92; }
+.booklegend .bb, .bookrow .bb { background: #2b2b26; }
+.booklegend-n { margin-left: auto; }
+.bookrow {
+  width: 100%; display: grid; grid-template-columns: 60px 1fr 64px; gap: 12px; align-items: center;
+  text-align: left; padding: 8px 12px; margin-top: 6px; border-radius: 8px;
+  background: var(--soft); border: 1px solid var(--line); font-weight: 650; min-height: 42px;
+}
+.bookrow:hover { background: var(--tint); }
+.bookrow .bookmove { font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+.bookrow .bookbar { height: 10px; border-radius: 5px; overflow: hidden; display: flex; background: #9a9a92; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+.bookrow .bookbar i { display: block; height: 100%; }
+.bookrow .bookgames { text-align: right; color: var(--muted); font-weight: 600; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.bookgame {
+  width: 100%; text-align: left; display: flex; flex-direction: column; gap: 1px;
+  padding: 9px 12px; margin-top: 6px; border-radius: 8px; background: var(--soft); border: 1px solid var(--line);
+}
+.bookgame:hover { background: var(--tint); }
+.bookgame small { color: var(--muted); }
+.brand { font-size: clamp(1.02rem, 1.9vw, 1.45rem); white-space: nowrap; }
+@media (max-width: 900px) {
+  .desk { --bs: min(94vw, calc(100dvh - 190px)); }
+  .boardtools button { font-size: .82rem; padding: 8px 6px; }
+}

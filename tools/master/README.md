@@ -1,4 +1,4 @@
-# ChessLens master games
+# Chess_for_free_n_fun master games
 
 This study set includes 2,200 completed standard chess games played between 1954 and 2026. It has 191,837 played moves and 194,037 positions when each game's starting position is included. We used Stockfish 17 at depth 9 to evaluate 193,947 nonterminal positions. The other 90 positions have exact checkmate or draw scores.
 

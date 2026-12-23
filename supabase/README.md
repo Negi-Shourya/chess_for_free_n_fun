@@ -1,11 +1,11 @@
-# ChessLens cloud setup
+# Chess_for_free_n_fun cloud setup
 
 With the publishable key blank, the browser uses the bundled games and puzzles. No database connection is needed to browse them. Cloud accounts and personal review sync require the steps below.
 
 ## Fast setup in the dashboard
 
 1. Rotate any exposed secrets in the Supabase dashboard. Open the [SQL editor](https://supabase.com/dashboard/project/csurpvttevdaxkmqtqnt/sql/new) and verify the project name.
-2. The desktop ZIP includes `supabase/SETUP.sql`. For a Git checkout regenerate it with `python scripts/make_sql.py`. Review and run this file **once** in a project without the ChessLens tables. It creates four tables and loads 2,200 games and 10,000 puzzles in one transaction. The final query reports both counts.
+2. The desktop ZIP includes `supabase/SETUP.sql`. For a Git checkout regenerate it with `python scripts/make_sql.py`. Review and run this file **once** in a project without the Chess_for_free_n_fun tables. It creates four tables and loads 2,200 games and 10,000 puzzles in one transaction. The final query reports both counts.
 3. If the editor cannot open the large file, run the migration alone first, then run the ten smaller files under `supabase/seed-parts` in number order. Skip this alternative if SETUP.sql succeeded.
 4. Follow steps 4 and 5 below to enable account sign-in and set your browser-safe public key. Reload the updated deployment to verify sign-in.
 

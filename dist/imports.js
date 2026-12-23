@@ -347,7 +347,7 @@ export async function importLink(url, username = '', onProgress = () => {}, sign
   if (!target) throw new Error('Use a Chess.com live or daily game link, or paste its PGN.')
   if (!username.trim())
     throw new Error(
-      'Enter either player’s username so ChessLens can find the game in Chess.com’s public archives.',
+      'Enter either player’s username so Chess_for_free_n_fun can find the game in Chess.com’s public archives.',
     )
   const user = player(username)
   onProgress('Loading Chess.com archives…')

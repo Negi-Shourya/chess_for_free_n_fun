@@ -1,8 +1,9 @@
-# ChessLens development notes
+# Chess_for_free_n_fun development notes
 
 ## Main components
 
-- `dist/app.js` handles navigation, preferences, account UI, import and board input. `ui.js` renders the board, graph and controls. `style.css` and `batch.css` cover desktop, tablet and phone.
+- `dist/app.js` handles navigation, preferences, account UI, import and board input (including right-button arrow drawing, dispatched as `arrow-start`/`arrow-hover`/`arrow-end` events). `ui.js` renders the board (multiple arrows, circles, highlights), graph and controls. `style.css` and `batch.css` cover desktop, tablet and phone; the Chess_for_free_n_fun 2.0 theme section at the end of `style.css` overrides the earlier palette.
+- `coach.js` holds the opening lookup (longest-prefix over `openings.json`, evaluated for the position on screen including explored moves), the offline book (move frequencies counted from the bundled master games) with a live Lichess masters-explorer fetch when online, plain-English move explanations, and the optional Web Speech voice coach (narration plus one-shot voice commands). The review board is playable on every tab: the next main-line move advances the game, any other legal move opens/extends an exploration variation.
 - `review.js` manages position, replay, annotations, accuracy, moves, engine variations and export. The featured game is the 1999 Kasparov–Topalov game. Regenerate its analysis with Node 24 from the project root using `node tools/featured.cjs`.
 - `engine.js` wraps UCI in Web Workers. Each worker runs one Stockfish 19 Lite instance. `batch.js` limits parallel games to three, with fewer on smaller devices. Each game's stored results have one entry per half-move plus the initial position. White-positive centipawn scores use ±(100000 − mate distance) for forced mates.
 - `imports.js` reads standard completed PGNs and FEN. `read.js` handles pasted games and file parsing in a worker. API calls use a serial queue and back off when rate limited. Chess.com uses the public monthly archive API. Lichess uses the public game export and paged user history. Visibility, archive delays, platform limits and supported variants determine which games can be imported.
@@ -13,7 +14,7 @@
 
 The featured game uses three lines per position at depth 16. The included historical games use one line at depth 9 with Stockfish 17. Deeper searches may disagree. Individual imports default to depth 12 and batch jobs to depth 8. The engine panel can run a deeper three-line search on any position.
 
-For each played move, ChessLens estimates winning chances with a logistic function of the White score, then measures the loss for the mover. Matching the engine's best move has zero loss. Accuracy averages 100 × exp(−0.055 × lost percentage points). Other moves are Excellent, Good, Inaccuracy, Mistake or Blunder using loss thresholds of 1.5, 4, 9 and 19 points. An accepted sacrifice with a material deficit after the immediate recapture can be Brilliant. Great rewards certain best responses to errors and clear gaps between candidate lines. These heuristic labels are educational estimates. They are independent of ratings on other platforms.
+For each played move, Chess_for_free_n_fun estimates winning chances with a logistic function of the White score, then measures the loss for the mover. Matching the engine's best move has zero loss. Accuracy averages 100 × exp(−0.055 × lost percentage points). Other moves are Excellent, Good, Inaccuracy, Mistake or Blunder using loss thresholds of 1.5, 4, 9 and 19 points. An accepted sacrifice with a material deficit after the immediate recapture can be Brilliant. Great rewards certain best responses to errors and clear gaps between candidate lines. These heuristic labels are educational estimates. They are independent of ratings on other platforms.
 
 ## Data and licenses
 

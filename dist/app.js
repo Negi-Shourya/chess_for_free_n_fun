@@ -14,7 +14,7 @@ const pages = {
 let page = 'analysis',
   controller,
   reader,
-  dark = get('dark', false),
+  dark = get('dark', true),
   drag
 function header() {
   document.body.classList.toggle('dark', dark)
@@ -29,7 +29,7 @@ function header() {
 function route() {
   const hash = location.hash.slice(1)
   page = Object.hasOwn(pages, hash) ? hash : 'analysis'
-  document.title = 'ChessLens · ' + pages[page][0]
+  document.title = 'Chess_for_free_n_fun · ' + pages[page][0]
   if (page !== 'analysis') leaveReview()
   if (dlg.open) dlg.close()
   header()
@@ -110,15 +110,15 @@ function settings() {
     'Settings',
     `<div class="stack"><h3>Board color</h3><div class="flex palettes">${['Sage', 'Walnut', 'Slate'].map((name) => b('palette:' + name, '', name, 'outline ' + (get('palette', 'Sage') === name ? 'on' : ''))).join('')}</div>
  <h3>Review storage</h3>${!cloud.configured ? '<p>Reviews and practice progress are saved in this browser. Export games before clearing site data.</p>' : email ? `<span>${esc(email)}</span>${b('logout', 'LogOut', 'Sign out', 'outline')}` : `<form id="auth" class="stack"><label>Email<input name="email" required type="email" autocomplete="email"></label><label>Password<input name="password" type="password" minlength="8" autocomplete="current-password" required></label><div class="flex"><button class="primary">Sign in</button><button class="outline" value="signup">Create account</button></div></form>`}
- ${b('about', 'Info', 'About ChessLens', 'outline')}</div>`,
+ ${b('about', 'Info', 'About Chess_for_free_n_fun', 'outline')}</div>`,
   )
 }
 function about() {
   modal(
-    'About ChessLens',
+    'About Chess_for_free_n_fun',
     `<p>Review completed games and practice positions. Stockfish 19 Lite runs in your browser. The 2,200 master games were scanned with Stockfish 17 at depth 9. Use Engine to search deeper.</p>
- <p>ChessLens estimates accuracy from the change in winning chances after each move. Brilliant flags selected material sacrifices. Great rewards a strong response to an error or a clear gap between the top two lines. These are custom labels and can change with depth.</p>
- <p>Use ← and → to step through moves, F to flip, and Space to play or pause. In Engine or Puzzles, click two squares or drag a piece.</p>
+ <p>Chess_for_free_n_fun estimates accuracy from the change in winning chances after each move. Brilliant flags selected material sacrifices. Great rewards a strong response to an error or a clear gap between the top two lines. These are custom labels and can change with depth.</p>
+ <p>Use ← and → to step through moves, F to flip, V for the voice coach, A for the arrow tool (M for move tool), and Space to play or pause. Right-drag on the board to draw an arrow, right-click a square for a circle, repeat to erase. Pieces drag or click on any tab — the next game move advances the review, any other move starts an exploration you can undo. Coach explains aloud; Book shows opening moves and the opening name for the position on screen.</p>
  <details><summary>Sources and licenses</summary><p><a href="https://www.pgnmentor.com/files.html">PGN Mentor game scores</a> · <a href="https://database.lichess.org/#puzzles">Lichess CC0 puzzles</a> · <a href="https://github.com/lichess-org/chess-openings">Lichess openings</a></p>
  <p><a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.2">Stockfish.js 19.0.2 source</a>, <a href="licenses/GPL.txt">GPL v3</a>. <a href="licenses/chess.txt">chess.js</a> · <a href="licenses/font.txt">DM Sans</a> · <a href="licenses/icons.txt">Lucide</a>.</p>
  <p>Chess pieces adapted from <a href="https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces/Standard">Cburnett</a> via Chessground, rescaled and recolored under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></details>`,
@@ -171,10 +171,37 @@ document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-do]')
   if (el) action(el.dataset.do, el, e).catch(error)
 })
+document.addEventListener('contextmenu', (e) => {
+  if (e.target.closest('.board')) e.preventDefault()
+})
+let rDrag = null
+const squareAt = (x, y) => document.elementFromPoint(x, y)?.closest('.tile')?.dataset.square || ''
 document.addEventListener('pointerdown', (e) => {
+  if (e.button === 2) {
+    const sq = e.target.closest('.tile')?.dataset.square
+    if (sq && (page === 'analysis' || page === 'puzzles')) {
+      rDrag = sq
+      document.dispatchEvent(new CustomEvent('arrow-start', { detail: { square: sq } }))
+    }
+    return
+  }
+  if (e.button !== 0 || document.body.dataset.tool === 'arrow') return
   const t = e.target.closest('button.tile')
   if (!t || !t.querySelector('img')) return
   drag = { t, x: e.clientX, y: e.clientY }
+})
+document.addEventListener('pointermove', (e) => {
+  if (rDrag) {
+    const sq = squareAt(e.clientX, e.clientY)
+    if (sq && sq !== rDrag) document.dispatchEvent(new CustomEvent('arrow-hover', { detail: { square: sq } }))
+  }
+})
+document.addEventListener('pointerup', (e) => {
+  if (e.button === 2 && rDrag) {
+    const sq = squareAt(e.clientX, e.clientY) || rDrag
+    document.dispatchEvent(new CustomEvent('arrow-end', { detail: { square: sq } }))
+    rDrag = null
+  }
 })
 document.addEventListener('pointermove', (e) => {
   if (!drag) return
@@ -239,7 +266,7 @@ document.addEventListener('keydown', (e) => {
     e.ctrlKey
   )
     return
-  const a = { ArrowRight: 'next', ArrowLeft: 'back', f: 'flip', Home: 'go:0', ' ': 'play' }[e.key]
+  const a = { ArrowRight: 'next', ArrowLeft: 'back', f: 'flip', v: 'voice', a: 'tool:arrow', m: 'tool:move', Home: 'go:0', End: 'go:9999', ' ': 'play' }[e.key]
   if (typeof a === 'string') {
     e.preventDefault()
     action(a).catch(error)
