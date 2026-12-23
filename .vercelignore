@@ -1,0 +1,7 @@
+tools
+tests
+scripts
+supabase
+.git
+*.md
+LICENSE

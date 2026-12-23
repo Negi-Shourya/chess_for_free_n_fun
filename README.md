@@ -47,4 +47,6 @@ Avoid force pushing. Keep keys and passwords out of the repository. The existing
 
 Serve `dist/` unchanged from an HTTPS static host with JavaScript modules, same-origin Web Workers and the application/wasm MIME type. No npm build or paid API is required. The current default saves progress locally. In Settings, the app indicates whether account storage is active. See [Supabase setup](supabase/README.md) to activate the optional database, public catalog and account sync. The browser never needs a privileged key.
 
+**Vercel:** import the repository as-is. The committed `vercel.json` sets `outputDirectory` to `dist`, skips install/build (there are no dependencies to install), and serves the Stockfish `.wasm` with the `application/wasm` MIME type — there is no `package.json` and none is needed. Leave **Root Directory** at the repository root; do not point it at `dist/` as well. If an earlier deploy shows a blank page, redeploy after this file lands (Deployments → ⋯ → Redeploy, or push again).
+
 See [CONTEXT.md](CONTEXT.md) for implementation details and [PROGRESS.md](PROGRESS.md) for test coverage and outstanding work.
