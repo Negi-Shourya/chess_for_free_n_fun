@@ -1,0 +1,6 @@
+Verified through game 0
+Verified through game 500
+Verified through game 1000
+Verified through game 1500
+Verified through game 2000
+chess.js 1.4.0 replay passed { games: 2200, played: 191837, recommended: 193947 }

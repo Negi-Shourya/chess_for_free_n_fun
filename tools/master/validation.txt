@@ -1,0 +1,7 @@
+Verified 0
+Verified 500
+Verified 1000
+Verified 1500
+Verified 2000
+{'unique_games': 2200, 'distinct_players': 904, 'distinct_eco': 380, 'positions': 194037, 'played': 191837, 'recommendations': 193947, 'matches': 99344, 'mate_scores': 594, 'terminal_positions': 90, 'results': Counter({'1/2-1/2': 833, '1-0': 782, '0-1': 585})}
+Verified full JSON archive 3584960

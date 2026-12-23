@@ -1,0 +1,17 @@
+Scanned 313601
+2500 range 400 999 colors Counter({'w': 1250, 'b': 1250}) motifs 61 most common [('short', 1970), ('endgame', 1696), ('mate', 1178), ('mateIn2', 944), ('crushing', 833), ('middlegame', 750), ('advantage', 466), ('master', 424), ('long', 407)]
+min/median/max (popularity, plays, deviation) [(98, 100.0, 100), (150, 497.0, 9411), (74, 77.0, 95)]
+avg plies 3.3664
+2500 range 1000 1499 colors Counter({'w': 1250, 'b': 1250}) motifs 63 most common [('endgame', 1517), ('short', 1442), ('crushing', 972), ('middlegame', 912), ('long', 861), ('advantage', 772), ('mate', 689), ('mateIn2', 481), ('master', 351)]
+min/median/max (popularity, plays, deviation) [(97, 100.0, 100), (326, 1417.0, 48228), (72, 75.0, 79)]
+avg plies 3.9464
+2000 range 1500 1999 colors Counter({'w': 1000, 'b': 1000}) motifs 59 most common [('endgame', 1071), ('long', 901), ('crushing', 872), ('middlegame', 862), ('short', 748), ('advantage', 680), ('mate', 333), ('sacrifice', 284), ('fork', 238)]
+min/median/max (popularity, plays, deviation) [(96, 100.0, 100), (152, 1191.5, 25527), (72, 75.0, 80)]
+avg plies 4.506
+2000 range 2000 2499 colors Counter({'w': 1000, 'b': 1000}) motifs 62 most common [('endgame', 1169), ('crushing', 1102), ('long', 889), ('middlegame', 794), ('advantage', 630), ('veryLong', 532), ('short', 493), ('sacrifice', 317), ('defensiveMove', 271)]
+min/median/max (popularity, plays, deviation) [(92, 99.0, 100), (150, 813.5, 44886), (72, 77.0, 97)]
+avg plies 5.285
+1000 range 2500 3010 colors Counter({'w': 500, 'b': 500}) motifs 56 most common [('crushing', 621), ('endgame', 614), ('long', 426), ('veryLong', 412), ('middlegame', 377), ('advantage', 323), ('defensiveMove', 196), ('quietMove', 194), ('sacrifice', 156)]
+min/median/max (popularity, plays, deviation) [(91, 95.0, 100), (150, 624.0, 11876), (75, 86.0, 100)]
+avg plies 6.208
+Rejected Counter({'ambiguousMate': 170, 'badMate': 70, 'dupFen': 4}) validated plies 54072
