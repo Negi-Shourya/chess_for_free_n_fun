@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ChessLens · Game review</title>
+    <meta
+      name="description"
+      content="Explore games move by move with Stockfish, find player games, train with rated puzzles and review multiple games locally."
+    />
+    <link rel="icon" href="logo.svg" />
+    <link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="navwrap">
+        <a class="brand" href="#analysis"><img src="logo.svg" alt="" />ChessLens</a>
+        <nav></nav>
+        <div id="actions"></div>
+      </div>
+    </header>
+    <main><div class="loading">Opening game…</div></main>
+    <dialog></dialog>
+    <div role="status" id="toast"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
